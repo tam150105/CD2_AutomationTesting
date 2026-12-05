@@ -22,11 +22,11 @@ def test_search_keyword_shows_only_matching_products(page):
 
 
 @pytest.mark.smoke
-def test_product_add_quantity_three_updates_cart_badge(page):
+def test_product_add_quantity_three_updates_cart_badge(logged_in_page):
     """Goal: verify that adding a product uses the selected quantity.
-    Precondition: Claw Hammer is available and the cart is empty.
+    Precondition: Claw Hammer is available and the API-created test account has an empty cart.
     Expected: the cart badge shows 3 after adding three hammers."""
-    product = HomePage(page).open().open_product("Claw Hammer")
+    product = HomePage(logged_in_page).open().open_product("Claw Hammer")
     product.add_to_cart(quantity=3)
     expect(product.cart_quantity).to_have_text("3")
 
