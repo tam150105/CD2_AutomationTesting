@@ -10,9 +10,9 @@ def new_cart(api, auth_headers):
 
 @pytest.mark.api
 def test_cart_add_product_quantity_two_is_stored(api, new_cart, auth_headers):
-    """Goal: verify cart API stores added product and quantity for the authenticated test user.
+    """Goal: verify cart API stores added product and quantity when requests carry the test user's token.
     Precondition: a new cart created with auth_headers and the first product from GET /products.
-    Expected: GET /carts/{id} with auth_headers has 1 item with quantity 2 and matching product_id."""
+    Expected: GET /carts/{id} returns 1 item with quantity 2 and matching product_id."""
     product = api.get("/products", params={"page": 1}).json()["data"][0]
     added = api.post(
         f"/carts/{new_cart}",
